@@ -17,14 +17,14 @@ Contributions arrive as GitHub issues; a workflow parses the issue form and open
 | --- | --- |
 | `data/benefits.json` | **Canonical catalog.** A flat JSON array of benefit objects. |
 | `data/benefits.schema.json` | JSON Schema (draft 2020-12) for **one entry**, not the array. |
-| `src/SoldierSave.Web/` | The only project. `net9.0`, `Microsoft.NET.Sdk.BlazorWebAssembly`. |
+| `src/SoldierSave.Web/` | The only project. `net10.0`, `Microsoft.NET.Sdk.BlazorWebAssembly`. |
 | `.github/scripts/` | Maintenance tooling: catalog validation, link checking, issue import. |
 | `.github/workflows/` | Deploy, validation, security, and issue-to-PR automation. |
 | `tests/` | Three suites: `workflows/` (node), `maintenance/` (unittest), `browser/` (Playwright). |
 | `docs/ci.md` | What each workflow does and why. |
 
-`global.json` keeps everyone on a 9.0.3xx SDK (`rollForward: latestFeature`); both workflows feed
-it to `actions/setup-dotnet`. Without it the hosted runners pick their preinstalled .NET 10 SDK.
+`global.json` keeps everyone on a 10.0 SDK (`rollForward: latestFeature`); both workflows feed
+it to `actions/setup-dotnet`. Without it the hosted runners pick whatever SDK they have preinstalled.
 There is no `Directory.Build.props` or `nuget.config`. Bootstrap 5.3.8 is vendored under `wwwroot/lib/` as the
 minified CSS (plus source map) only; the site loads no Bootstrap JavaScript, so the rest of the
 dist is deliberately not checked in.
