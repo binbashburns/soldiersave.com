@@ -15,7 +15,7 @@ Repository that holds links and data for SoldierSave. Open an issue to add a new
 
 ## Prerequisites
 
-- .NET SDK 9.x installed (`dotnet --version` should show 9.x).
+- .NET SDK 10.x installed (`dotnet --version` should show 10.x).
 
 ## Running the Blazor site locally
 
